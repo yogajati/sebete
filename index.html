@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CBT - Portal Siswa</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head><body>
+<div class="wrap">
+  <div id="v-login" class="card"><h2>CBT Online</h2><p>Masuk dengan akun Google Anda.</p>
+    <button onclick="auth.signInWithPopup(provider)">Masuk dengan Google</button></div>
+  <div id="v-list" class="card hide">
+    <div class="top"><b id="who"></b><button class="g" onclick="auth.signOut()">Keluar</button></div>
+    <h3>Ujian tersedia</h3>
+    <p>Ujian akan dibuka dalam <b>layar penuh</b>. Berpindah tab/jendela atau keluar dari layar penuh dicatat sebagai pelanggaran.</p>
+    <div id="exams"></div></div>
+  <div id="v-exam" class="hide">
+    <div class="card top"><b id="etitle"></b><span class="timer" id="timer">--:--</span><span id="prog"></span>
+      <button class="r" onclick="submit(false)">Kirim Jawaban</button></div>
+    <div class="card"><b id="qno"></b><div class="q" id="qtext"></div><div id="opts"></div>
+      <p><button class="g" onclick="go(-1)">« Sebelumnya</button>
+      <button id="flagbtn" class="g" onclick="toggleFlag()"></button>
+      <button class="g" onclick="go(1)">Berikutnya »</button></p></div>
+    <div class="card"><div class="grid" id="nav"></div>
+      <small>Biru = sudah dijawab · Oranye = ragu-ragu · Bingkai gelap = nomor aktif</small></div>
+  </div>
+  <div id="v-done" class="card hide"><h2>Jawaban terkirim</h2><p id="doneMsg"></p>
+    <button class="g" onclick="location.reload()">Kembali</button></div>
+</div>
+<div id="modal" class="modal hide"><div class="card"><p id="mtxt"></p><button id="mok">Mengerti</button></div></div>
+<script src="config.js"></script><script src="util.js"></script><script src="student.js"></script>
+</body></html>

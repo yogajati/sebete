@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signed() { return request.auth != null; }
+    function teacher() {
+      return signed() && exists(/databases/$(db)/documents/teachers/$(request.auth.token.email));
+    }
+
+    // Daftar guru: dibuat manual lewat Firebase Console (ID dokumen = email guru)
+    match /teachers/{email} {
+      allow read: if signed() && request.auth.token.email == email;
+    }
+
+    match /exams/{id} {
+      allow read: if signed();
+      allow write: if teacher();
+      match /questions/{q} {
+        allow read: if signed();
+        allow write: if teacher();
+      }
+      // Kunci jawaban: hanya guru
+      match /private/{d} {
+        allow read, write: if teacher();
+      }
+    }
+
+    match /attempts/{a} {
+      allow read: if teacher() || (signed() && resource.data.uid == request.auth.uid);
+      allow create: if signed() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'ongoing' && request.resource.data.violations == 0;
+      allow update: if teacher() || (signed() && resource.data.uid == request.auth.uid
+        && resource.data.status == 'ongoing'
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.examId == resource.data.examId
+        && request.resource.data.deadline == resource.data.deadline
+        && request.resource.data.violations >= resource.data.violations);
+      allow delete: if teacher();
+    }
+  }
+}

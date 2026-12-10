@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CBT - Portal Guru</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head><body>
+<div class="wrap">
+  <div id="v-login" class="card"><h2>CBT - Portal Guru</h2>
+    <button onclick="auth.signInWithPopup(provider)">Masuk dengan Google</button></div>
+  <div id="v-app" class="hide">
+    <div class="card top"><b id="who"></b><button class="g" onclick="auth.signOut()">Keluar</button></div>
+    <div class="card"><h3>Ujian</h3>
+      <select id="exSel" onchange="pick(this.value)"></select>
+      <p><label>Judul <input id="fTitle"></label>
+      <label>Durasi (menit) <input id="fDur" type="number" min="1" value="60" style="width:80px"></label>
+      <label>Maks. peringatan <input id="fWarn" type="number" min="0" value="2" style="width:70px"></label></p>
+      <p><label><input id="fMulti" type="checkbox"> Boleh dikerjakan lebih dari sekali</label><br>
+      <label><input id="fActive" type="checkbox"> Ujian dibuka untuk siswa</label></p>
+      <button onclick="saveExam()">Simpan pengaturan</button></div>
+    <div id="sec" class="hide">
+      <div class="card"><h3>Soal (Aiken + LaTeX)</h3>
+        <textarea id="aik" rows="8" style="width:100%" placeholder="Hasil dari $2+3$ adalah ...&#10;A. 4&#10;B. 5&#10;C. 6&#10;ANSWER: B&#10;&#10;(satu baris kosong antar soal)"></textarea>
+        <p>atau pilih file: <input type="file" id="aikf" accept=".txt,text/plain"></p>
+        <button onclick="imp(false)">Tambah soal</button>
+        <button class="g" onclick="imp(true)">Ganti semua soal</button>
+        <button class="g" onclick="exp()">Ekspor .txt</button>
+        <small><br>Gambar ditambahkan per nomor pada daftar di bawah (tidak ikut dalam file .txt).</small>
+        <div id="ql"></div></div>
+      <div class="card"><h3>Monitoring</h3>
+        <button class="g" onclick="csv()">Unduh hasil (CSV)</button>
+        <div style="overflow:auto"><table id="mon"></table></div></div>
+    </div>
+  </div>
+</div>
+<script src="config.js"></script><script src="util.js"></script><script src="guru.js"></script>
+</body></html>
